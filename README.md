@@ -21,12 +21,12 @@ A point-of-sale web application for managing products and categories and ringing
 
 ## Tech stack
 
-| Layer | Technology |
-|---|---|
-| Backend | PHP 8.3+, Laravel, Laravel Fortify |
-| Frontend | React 19, TypeScript, Inertia.js, Tailwind CSS 4, Radix UI, Vite |
-| Database | MySQL (any database supported by Laravel) |
-| Testing and quality | Pest, Larastan (PHPStan), Laravel Pint, GitHub Actions |
+| Layer               | Technology                                                       |
+| ------------------- | ---------------------------------------------------------------- |
+| Backend             | PHP 8.3+, Laravel, Laravel Fortify                               |
+| Frontend            | React 19, TypeScript, Inertia.js, Tailwind CSS 4, Radix UI, Vite |
+| Database            | MySQL (any database supported by Laravel)                        |
+| Testing and quality | Pest, Larastan (PHPStan), Laravel Pint, GitHub Actions           |
 
 ## Data model
 
