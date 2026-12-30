@@ -49,9 +49,11 @@ export default function ProductForm({ categories, product, onClose }: Props) {
                 onClose();
             },
         };
-        product
-            ? put(`/products/${product.id}`, opts)
-            : post('/products', opts);
+        if (product) {
+            put(`/products/${product.id}`, opts);
+        } else {
+            post('/products', opts);
+        }
     }
 
     return (
