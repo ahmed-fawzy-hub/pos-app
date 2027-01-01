@@ -57,7 +57,10 @@ Open the app, register a user, add categories and products, then open **POS** to
 php artisan test
 ```
 
-The suite currently covers authentication, email verification, password reset, two-factor challenge, profile/security settings and the dashboard. Tests for the checkout flow (insufficient stock, insufficient cash, successful sale) are planned.
+The suite covers the checkout flow and authentication:
+
+- **Checkout** (`tests/Feature/CheckoutTest.php`): a successful sale (totals, change, stock deducted, receipt), insufficient stock, insufficient cash, a full rollback when one item in the cart fails, price snapshots on old receipts, input validation and the receipt page
+- **Authentication and settings**: registration, email verification, password reset, two-factor challenge, profile/security settings and the dashboard
 
 ## Roadmap
 
