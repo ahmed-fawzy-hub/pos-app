@@ -17,7 +17,8 @@ A point-of-sale web application for managing products and categories and ringing
 1. The cart is validated (items, quantities, cash tendered).
 2. Each product row is locked with `lockForUpdate()` so two cashiers cannot sell the same last unit.
 3. Stock is checked and decremented; the product name and unit price are copied onto the sale item as a snapshot, so later price changes do not alter old receipts.
-4. If stock is insufficient or the cash tendered is less than the total, the whole transaction rolls back.
+4. If a product is inactive, stock is insufficient or the cash tendered is less than the total, the whole transaction rolls back.
+5. A receipt can be opened only by the cashier who made the sale.
 
 ## Tech stack
 
@@ -59,7 +60,7 @@ php artisan test
 
 The suite covers the checkout flow and authentication:
 
-- **Checkout** (`tests/Feature/CheckoutTest.php`): a successful sale (totals, change, stock deducted, receipt), insufficient stock, insufficient cash, a full rollback when one item in the cart fails, price snapshots on old receipts, input validation and the receipt page
+- **Checkout** (`tests/Feature/CheckoutTest.php`): a successful sale (totals, change, stock deducted, receipt), insufficient stock, insufficient cash, a full rollback when one item in the cart fails, inactive products rejected, price snapshots on old receipts, input validation, and receipts visible only to the cashier who made the sale
 - **Authentication and settings**: registration, email verification, password reset, two-factor challenge, profile/security settings and the dashboard
 
 ## Roadmap

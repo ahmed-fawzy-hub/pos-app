@@ -115,6 +115,18 @@ test('when one item is out of stock the whole sale rolls back', function () {
         ->and($coffee->fresh()->stock)->toBe(10);
 });
 
+test('an inactive product cannot be sold, even if it is sent directly', function () {
+    $product = makeProduct(['name' => 'Old Muffin', 'stock' => 5, 'is_active' => false]);
+
+    $this->actingAs($this->user)->post(route('checkout'), [
+        'items' => [['product_id' => $product->id, 'quantity' => 1]],
+        'cash_tendered' => 10,
+    ])->assertSessionHasErrors(['items' => '"Old Muffin" is no longer available.']);
+
+    expect(Sale::count())->toBe(0)
+        ->and($product->fresh()->stock)->toBe(5);
+});
+
 test('the receipt keeps the price at the time of sale', function () {
     $product = makeProduct(['name' => 'Coffee', 'price' => 2.50]);
 
@@ -162,4 +174,18 @@ test('the receipt page shows the sale and its items', function () {
             ->where('sale.id', $sale->id)
             ->has('sale.items', 1)
             ->where('sale.items.0.product_name', 'Coffee'));
+});
+
+test('a user cannot open another cashier\'s receipt', function () {
+    $product = makeProduct();
+
+    $this->actingAs($this->user)->post(route('checkout'), [
+        'items' => [['product_id' => $product->id, 'quantity' => 1]],
+        'cash_tendered' => 5,
+    ]);
+    $sale = Sale::sole();
+
+    $this->actingAs(User::factory()->create())
+        ->get(route('receipt', $sale))
+        ->assertNotFound();
 });

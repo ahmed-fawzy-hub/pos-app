@@ -29,6 +29,12 @@ class CheckoutController extends Controller
             foreach ($validated['items'] as $item) {
                 $product = Product::whereKey($item['product_id'])->lockForUpdate()->firstOrFail();
 
+                if (! $product->is_active) {
+                    throw ValidationException::withMessages([
+                        'items' => "\"{$product->name}\" is no longer available.",
+                    ]);
+                }
+
                 if ($product->stock < $item['quantity']) {
                     throw ValidationException::withMessages([
                         'items' => "Not enough stock for \"{$product->name}\".",
@@ -72,8 +78,11 @@ class CheckoutController extends Controller
         return redirect()->route('receipt', $saleId);
     }
 
-    public function receipt(Sale $sale): Response
+    public function receipt(Request $request, Sale $sale): Response
     {
+        // A receipt is visible only to the cashier who made the sale.
+        abort_unless($sale->user_id === $request->user()->id, 404);
+
         $sale->load('items');
 
         return Inertia::render('pos/receipt', [
