@@ -15,6 +15,9 @@ class Sale extends Model
         'change_amount' => 'decimal:2',
     ];
 
+    /**
+     * @return HasMany<SaleItem, $this>
+     */
     public function items(): HasMany
     {
         return $this->hasMany(SaleItem::class);
